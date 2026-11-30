@@ -6,6 +6,7 @@ const $=id=>document.getElementById(id),cv=$("cv"),ctx=cv.getContext("2d");
 ["#ffffff","#ff8fb3","#111111","#d4a017","#7c5cff","#2e86de"].forEach((c,i)=>{const s=document.createElement("span");s.style.background=c;if(!i)s.className="on";s.onclick=()=>{edge=c;[...$("sw").children].forEach(x=>x.className="");s.className="on";draw()};$("sw").appendChild(s)});
 ["#f0f0f0","#ffffff","#ffd1e3","#111111","#fff2b3","#cfe8ff"].forEach((c,i)=>{const s=document.createElement("span");s.style.background=c;if(!i)s.className="on";s.onclick=()=>{caseBg=c;[...$("sw2").children].forEach(x=>x.className="");s.className="on";draw()};$("sw2").appendChild(s)});
 function brands(){$("brands").innerHTML="";Object.keys(B).forEach(b=>{const e=document.createElement("button");e.className="chip"+(b==brand?" on":"");e.textContent=b;e.onclick=()=>{brand=b;$("q").value="";brands();models();pick(B[b][0])};$("brands").appendChild(e)})}
+Object.keys(B).forEach(b=>B[b].sort((a,c)=>(c[5]||0)-(a[5]||0)));
 let lim=60;
 function models(more){const q=$("q").value.toLowerCase().trim(),box=$("models");if(!more)lim=60;box.innerHTML="";
  const list=q?Object.values(B).flat().filter(m=>m[0].toLowerCase().includes(q)):B[brand];
@@ -33,6 +34,10 @@ function camera(type,X,Y,k){const mod=(x,y,w,h,r)=>{ctx.fillStyle="#17171c";ctx.
  case"quad":mod(5,5,33,33,9);L(14,14,5.3);L(29,14,5.3);L(14,29,5.3);F(29,29,2);break;
  case"circ":mod(5,5,32,32,16);L(15,15,5.4);L(27,15,5.4);L(21,27,5.4);break;
  case"dpill":mod(7,6,15,28,7.5);L(14.5,14,5.2);L(14.5,26,5.2);break;
+ case"vq":mod(5,5,17,48,8.5);L(13.5,14,5);L(13.5,25,5);L(13.5,36,5);L(13.5,47,5);F(27,10,1.6);break;
+ case"vt":mod(5,5,17,38,8.5);L(13.5,14,5);L(13.5,25,5);L(13.5,36,5);F(27,10,1.6);break;
+ case"h3":{const x0=(anim.w-40)/2;mod(x0,5,40,14,7);L(x0+9,12,5);L(x0+20,12,5);L(x0+31,12,5);F(x0+20,20,1.2)}break;
+ case"h2":{const x0=(anim.w-30)/2;mod(x0,5,30,14,7);L(x0+9,12,5);L(x0+21,12,5)}break;
  case"bar":{ctx.fillStyle="#17171c";rr(X,Y+30*k,anim.w*k,17*k,0);ctx.fill();L(18,38.5,6);L(32,38.5,6);F(46,38.5,2)}break}}
 function draw(){
  const pad=20,k=Math.min((cv.width-2*pad)/anim.w,(cv.height-2*pad)/anim.h);
