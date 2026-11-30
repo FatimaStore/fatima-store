@@ -140,3 +140,4 @@ main.landmain{display:block;max-width:900px;padding-bottom:20px}
 .wave{margin-top:-12px}
 .wave-full{width:100vw;max-width:none;position:relative;margin:6px calc(50% - 50vw) 22px}
 .land-hero{padding-bottom:6px}
+.chip.more{background:var(--p2);color:var(--p5);font-weight:800}.nores{color:var(--mut);margin:8px;font-size:14px}

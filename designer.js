@@ -1,38 +1,20 @@
 const T={ar:{brand:"استوديو الجرابات",h:"صمّم جرابك بنفسك",sub:"اختار موديلك وارفع صورتك وشوفها على الجراب فورًا",s1:"اختار الماركة والموديل",q:"ابحث عن موديلك...",s2:"ارفع صورتك",upl:"اضغط لاختيار صورة",s3:"اظبط الصورة",hint:"اسحب الصورة لتحريكها واستخدم السلايدر للتكبير",s4:"لون الحواف",reset:"إعادة ضبط",save:"حمّل المعاينة",price:"180 جنيه + التوصيل",pn:"سعر تجريبي",lang:"English",back:"← كل الخدمات",sbg:"إزالة الخلفية",rm:"إزالة الخلفية",rs:"الصورة الأصلية",tol:"الحساسية",note:"بتشتغل كويس مع الخلفيات الواحدة (أبيض، ستوديو). مش بتفصل الشخص من خلفية مزدحمة.",sbase:"لون الجراب (يظهر مكان الشفاف)",busy:"جاري المعالجة..."},
 en:{brand:"Case Studio",h:"Design your own case",sub:"Pick your phone, upload a photo and see it on the case instantly",s1:"Choose brand and model",q:"Search your model...",s2:"Upload your image",upl:"Tap to choose an image",s3:"Adjust the image",hint:"Drag the image to move it, use the slider to zoom",s4:"Edge color",reset:"Reset",save:"Download preview",price:"180 EGP + delivery",pn:"Demo price",lang:"عربي",back:"← All services",sbg:"Remove background",rm:"Remove background",rs:"Original image",tol:"Strength",note:"Works well on plain backgrounds (white, studio). It cannot cut a person out of a busy background.",sbase:"Case color (shows through transparent areas)",busy:"Working..."}};
 // cam types: tri, dual, pill, s3 (3 separate circles), s4 (4 circles), quad, circ, bar, dpill
-const B={
-"Apple":[
-["iPhone 16 Pro Max",77.6,163,12,"tri"],["iPhone 16 Pro",71.5,149.6,11,"tri"],["iPhone 16 Plus",77.8,160.9,11,"pill"],["iPhone 16",71.6,147.6,11,"pill"],
-["iPhone 15 Pro Max",76.7,159.9,11,"tri"],["iPhone 15 Pro",70.6,146.6,11,"tri"],["iPhone 15 Plus",77.8,160.9,11,"dual"],["iPhone 15",71.6,147.6,11,"dual"],
-["iPhone 14 Pro Max",77.6,160.7,11,"tri"],["iPhone 14 Pro",71.5,147.5,11,"tri"],["iPhone 14 Plus",78.1,160.8,10,"dual"],["iPhone 14",71.5,146.7,10,"dual"],
-["iPhone 13 Pro Max",78.1,160.8,10,"tri"],["iPhone 13 Pro",71.5,146.7,10,"tri"],["iPhone 13",71.5,146.7,10,"dual"],["iPhone 12",71.5,146.7,10,"dual"],["iPhone 11",75.7,150.9,10,"dual"],["iPhone XR",75.7,150.9,10,"single"]],
-"Samsung":[
-["Galaxy S24 Ultra",79,162.3,5,"s4"],["Galaxy S24+",75.9,158.5,9,"s3"],["Galaxy S24",70.6,147,9,"s3"],["Galaxy S23 Ultra",78.1,163.4,5,"s4"],["Galaxy S23",70.9,146.3,9,"s3"],
-["Galaxy A55",77.4,161.1,9,"s3"],["Galaxy A54",76.7,158.2,9,"s3"],["Galaxy A35",78,161.7,9,"s3"],["Galaxy A25",76.5,161,9,"s3"],["Galaxy A15",76.8,160.1,9,"s3"],["Galaxy A14",77.9,167.7,9,"s3"],["Galaxy A05s",77.8,168,9,"s3"]],
-"Xiaomi":[
-["Redmi Note 13 Pro",76,161.1,9,"quad"],["Redmi Note 13",75.7,161.1,9,"quad"],["Redmi Note 12",76,165.7,9,"quad"],["Redmi 13C",77.3,168,9,"quad"],["Redmi 12",75.6,168.6,9,"quad"],["Redmi A3",76.3,168.4,9,"dpill"],
-["Poco X6 Pro",74.3,160.4,9,"quad"],["Poco X6",74.3,160.4,9,"quad"],["Poco M6 Pro",76.3,168.6,9,"quad"],["Xiaomi 14",71.5,152.8,10,"quad"],["Xiaomi 13T",75.7,162.2,10,"quad"]],
-"Oppo":[
-["Oppo Reno 11",74.3,162.2,10,"circ"],["Oppo Reno 10",74.2,162.2,10,"circ"],["Oppo A78",75.1,164,9,"circ"],["Oppo A58",75.1,165.6,9,"circ"],["Oppo A38",75.6,165.7,9,"circ"],["Oppo A18",75.6,163.8,9,"circ"],["Oppo A17",75.0,163.9,9,"circ"]],
-"Realme":[
-["Realme 12 Pro+",74.2,161.5,10,"circ"],["Realme 11 Pro",74.2,161.6,10,"circ"],["Realme C67",75.6,165.7,9,"circ"],["Realme C55",74.0,164,9,"dpill"],["Realme C53",76,167.9,9,"dpill"],["Realme Note 50",76.3,167.5,9,"dpill"]],
-"Vivo/Honor":[
-["Vivo Y36",75.5,163.9,9,"circ"],["Vivo Y27",76.2,164.1,9,"circ"],["Vivo V29",74.9,164.1,9,"circ"],["Honor X8b",74.9,161.9,9,"circ"],["Honor X7b",77,166,9,"quad"],["Honor 90",75.5,161.9,10,"circ"]],
-"Infinix/Tecno":[
-["Infinix Hot 40 Pro",76,168,9,"dpill"],["Infinix Hot 30",76.4,168.2,9,"dpill"],["Infinix Note 40",76,167,9,"circ"],["Infinix Smart 8",76.3,168,9,"dpill"],["Tecno Spark 20",76.4,168.2,9,"dpill"],["Tecno Camon 20",76.5,165,9,"circ"],["Tecno Spark Go",76.3,168,9,"dpill"]],
-"Google/OnePlus":[
-["Pixel 8 Pro",76.5,162.6,10,"bar"],["Pixel 8",70.8,150.5,10,"bar"],["Pixel 7",72.7,155.6,10,"bar"],["OnePlus 12",76.4,164.3,10,"circ"],["OnePlus Nord CE 3",72.1,162.2,9,"quad"]]
-};
-let lang=(()=>{try{return localStorage.getItem("fs_lang")||"ar"}catch(e){return"ar"}})(),brand="Apple",cur=B.Apple[3],img=null,ox=0,oy=0,sc=1,edge="#ffffff",caseBg="#f0f0f0",orig=null,anim={w:cur[1],h:cur[2],r:cur[3]};
+let lang=(()=>{try{return localStorage.getItem("fs_lang")||"ar"}catch(e){return"ar"}})(),brand="Apple",cur=B.Apple.find(m=>m[0]=="iPhone 16"),img=null,ox=0,oy=0,sc=1,edge="#ffffff",caseBg="#f0f0f0",orig=null,anim={w:cur[1],h:cur[2],r:cur[3]};
 const $=id=>document.getElementById(id),cv=$("cv"),ctx=cv.getContext("2d");
 ["#ffffff","#ff8fb3","#111111","#d4a017","#7c5cff","#2e86de"].forEach((c,i)=>{const s=document.createElement("span");s.style.background=c;if(!i)s.className="on";s.onclick=()=>{edge=c;[...$("sw").children].forEach(x=>x.className="");s.className="on";draw()};$("sw").appendChild(s)});
 ["#f0f0f0","#ffffff","#ffd1e3","#111111","#fff2b3","#cfe8ff"].forEach((c,i)=>{const s=document.createElement("span");s.style.background=c;if(!i)s.className="on";s.onclick=()=>{caseBg=c;[...$("sw2").children].forEach(x=>x.className="");s.className="on";draw()};$("sw2").appendChild(s)});
 function brands(){$("brands").innerHTML="";Object.keys(B).forEach(b=>{const e=document.createElement("button");e.className="chip"+(b==brand?" on":"");e.textContent=b;e.onclick=()=>{brand=b;$("q").value="";brands();models();pick(B[b][0])};$("brands").appendChild(e)})}
-function models(){const q=$("q").value.toLowerCase().trim(),box=$("models");box.innerHTML="";
+let lim=60;
+function models(more){const q=$("q").value.toLowerCase().trim(),box=$("models");if(!more)lim=60;box.innerHTML="";
  const list=q?Object.values(B).flat().filter(m=>m[0].toLowerCase().includes(q)):B[brand];
- list.forEach(m=>{const e=document.createElement("button");e.className="chip"+(m==cur?" on":"");e.textContent=m[0];e.onclick=()=>pick(m);box.appendChild(e)})}
-function pick(m){cur=m;ox=oy=0;models();$("mname").textContent=m[0];tween()}
+ const fr=document.createDocumentFragment();
+ list.slice(0,lim).forEach(m=>{const e=document.createElement("button");e.className="chip"+(m==cur?" on":"");e.textContent=m[0]+(m[5]?" · "+m[5]:"");e.onclick=()=>pick(m);fr.appendChild(e)});
+ if(list.length>lim){const e=document.createElement("button");e.className="chip more";e.textContent=(lang=="ar"?"عرض المزيد (":"Show more (")+(list.length-lim)+")";e.onclick=()=>{lim+=60;models(true)};fr.appendChild(e)}
+ if(!list.length){const e=document.createElement("p");e.className="nores";e.textContent=lang=="ar"?"مفيش موديل بالاسم ده":"No model found";fr.appendChild(e)}
+ box.appendChild(fr)}
+function pick(m){cur=m;ox=oy=0;models(true);$("mname").textContent=m[0];tween()}
 function tween(){const t=cur;(function s(){anim.w+=(t[1]-anim.w)*.2;anim.h+=(t[2]-anim.h)*.2;anim.r+=(t[3]-anim.r)*.2;draw();if(Math.abs(anim.w-t[1])+Math.abs(anim.h-t[2])>.1)requestAnimationFrame(s);else{anim={w:t[1],h:t[2],r:t[3]};draw()}})()}
 function setLang(){const t=T[lang];try{localStorage.setItem("fs_lang",lang)}catch(e){}$("back").textContent=t.back;document.documentElement.lang=lang;document.documentElement.dir=lang=="ar"?"rtl":"ltr";$("h").style.fontFamily=lang=="ar"?"Cairo":"";
  $("h").textContent=t.h;$("sub").textContent=t.sub;$("s1").textContent=t.s1;$("q").placeholder=t.q;$("s2").textContent=t.s2;$("upl").textContent=t.upl;$("s3").textContent=t.s3;$("hint").textContent=t.hint;$("s4").textContent=t.s4;$("reset").textContent=t.reset;$("save").textContent=t.save;$("langBtn").textContent=t.lang;$("sbg").textContent=t.sbg;$("rmbg").textContent=t.rm;$("rsbg").textContent=t.rs;$("tolL").textContent=t.tol;$("bgnote").textContent=t.note;$("sbase").textContent=t.sbase;$("price").innerHTML=t.price+"<small>"+t.pn+"</small>";$("mname").textContent=cur[0]}
@@ -66,7 +48,7 @@ function draw(){
  // side buttons
  ctx.fillStyle=edge;const bx=X+W+1;rr(bx,Y+H*.22,3,H*.1,1.5);ctx.fill();rr(X-4,Y+H*.2,3,H*.07,1.5);ctx.fill();rr(X-4,Y+H*.3,3,H*.07,1.5);ctx.fill();
 }
-$("q").oninput=models;
+$("q").oninput=()=>models();
 $("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{img=i;orig=i;ox=oy=0;sc=1;$("zoom").value=1;draw()};i.src=URL.createObjectURL(f)};
 function setZ(v){sc=Math.min(4,Math.max(.4,v));$("zoom").value=sc;draw()}
 $("zoom").oninput=e=>setZ(+e.target.value);
