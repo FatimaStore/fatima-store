@@ -43,9 +43,24 @@
   <div class="btns"><button class="btn sec" id="reset"></button><button class="btn pri" id="save"></button></div>
   <div class="price" id="price"></div>
  </section>
+ <section class="card order" id="orderCard">
+  <div class="lbl"><em>4</em><span id="oh"></span></div>
+  <form id="oform" autocomplete="on" novalidate>
+   <input class="search" id="on" name="name" maxlength="80" autocomplete="name">
+   <input class="search" id="op" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" dir="ltr">
+   <input class="search" id="oa" name="address" maxlength="300" autocomplete="street-address">
+   <input class="search" id="ono" name="notes" maxlength="500">
+   <input id="ohp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <div class="hint" id="ohint"></div>
+   <button class="btn pri" id="osend" type="submit" style="width:100%;margin-top:10px"></button>
+   <div class="omsg" id="omsg" role="status"></div>
+  </form>
+ </section>
 </main>
 <script src="intro.js"></script>
 <script src="common.js"></script>
+<script src="config.js"></script>
+<script src="order.js"></script>
 <script src="models.js"></script>
 <script src="designer.js"></script>
 </body>

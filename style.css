@@ -141,3 +141,5 @@ main.landmain{display:block;max-width:900px;padding-bottom:20px}
 .wave-full{width:100vw;max-width:none;position:relative;margin:6px calc(50% - 50vw) 22px}
 .land-hero{padding-bottom:6px}
 .chip.more{background:var(--p2);color:var(--p5);font-weight:800}.nores{color:var(--mut);margin:8px;font-size:14px}
+.omsg{margin-top:10px;font-size:14px;font-weight:600;text-align:center}.omsg.ok{color:#2e8b57}.omsg.bad{color:#d1335b}.order .search{margin-top:8px}#osend:disabled{opacity:.6}
+#ohp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0}

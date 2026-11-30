@@ -18,7 +18,7 @@ function models(more){const q=$("q").value.toLowerCase().trim(),box=$("models");
 function pick(m){cur=m;ox=oy=0;models(true);$("mname").textContent=m[0];tween()}
 function tween(){const t=cur;(function s(){anim.w+=(t[1]-anim.w)*.2;anim.h+=(t[2]-anim.h)*.2;anim.r+=(t[3]-anim.r)*.2;draw();if(Math.abs(anim.w-t[1])+Math.abs(anim.h-t[2])>.1)requestAnimationFrame(s);else{anim={w:t[1],h:t[2],r:t[3]};draw()}})()}
 function setLang(){const t=T[lang];try{localStorage.setItem("fs_lang",lang)}catch(e){}$("back").textContent=t.back;document.documentElement.lang=lang;document.documentElement.dir=lang=="ar"?"rtl":"ltr";$("h").style.fontFamily=lang=="ar"?"Cairo":"";
- $("h").textContent=t.h;$("sub").textContent=t.sub;$("s1").textContent=t.s1;$("q").placeholder=t.q;$("s2").textContent=t.s2;$("upl").textContent=t.upl;$("s3").textContent=t.s3;$("hint").textContent=t.hint;$("s4").textContent=t.s4;$("reset").textContent=t.reset;$("save").textContent=t.save;$("langBtn").textContent=t.lang;$("sbg").textContent=t.sbg;$("rmbg").textContent=t.rm;$("rsbg").textContent=t.rs;$("tolL").textContent=t.tol;$("bgnote").textContent=t.note;$("sbase").textContent=t.sbase;$("price").innerHTML=t.price+"<small>"+t.pn+"</small>";$("mname").textContent=cur[0]}
+ $("h").textContent=t.h;$("sub").textContent=t.sub;$("s1").textContent=t.s1;$("q").placeholder=t.q;$("s2").textContent=t.s2;$("upl").textContent=t.upl;$("s3").textContent=t.s3;$("hint").textContent=t.hint;$("s4").textContent=t.s4;$("reset").textContent=t.reset;$("save").textContent=t.save;$("langBtn").textContent=t.lang;$("sbg").textContent=t.sbg;$("rmbg").textContent=t.rm;$("rsbg").textContent=t.rs;$("tolL").textContent=t.tol;$("bgnote").textContent=t.note;$("sbase").textContent=t.sbase;$("price").innerHTML=SHOP.PRICE_EGP+(lang=="ar"?" جنيه ":" EGP ")+(lang=="ar"?SHOP.DELIVERY_AR:SHOP.DELIVERY_EN)+(SHOP.PRICE_IS_PLACEHOLDER?"<small>"+t.pn+"</small>":"");if(window.orderLang)orderLang(lang);$("mname").textContent=cur[0]}
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function lens(x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle="#0b0b0f";ctx.fill();ctx.lineWidth=r*.28;ctx.strokeStyle="#6a6a74";ctx.stroke();ctx.beginPath();ctx.arc(x,y,r*.42,0,7);ctx.fillStyle="#26304a";ctx.fill();ctx.beginPath();ctx.arc(x-r*.2,y-r*.2,r*.14,0,7);ctx.fillStyle="#fff9";ctx.fill()}
 function flash(x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle="#f6e7b4";ctx.fill()}
@@ -92,3 +92,7 @@ cv.onpointerup=cv.onpointercancel=e=>{ptr.delete(e.pointerId);pd=0;cv.style.curs
 
 const i=new Image();i.onload=()=>{if(!img){img=i;orig=i;draw()}};i.src=c.toDataURL()})();
 brands();models();setLang();draw();
+
+$("oform").onsubmit=e=>{e.preventDefault();orderSubmit(lang,()=>({hasImage:!!img,brand:Object.keys(B).find(b=>B[b].includes(cur))||brand,model:cur[0],image:img?snap():""}))};
+
+function snap(){const c=document.createElement("canvas");c.width=cv.width;c.height=cv.height;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,0);return c.toDataURL("image/jpeg",.85)}
