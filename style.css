@@ -143,3 +143,4 @@ main.landmain{display:block;max-width:900px;padding-bottom:20px}
 .chip.more{background:var(--p2);color:var(--p5);font-weight:800}.nores{color:var(--mut);margin:8px;font-size:14px}
 .omsg{margin-top:10px;font-size:14px;font-weight:600;text-align:center}.omsg.ok{color:#2e8b57}.omsg.bad{color:#d1335b}.order .search{margin-top:8px}#osend:disabled{opacity:.6}
 #ohp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0}
+.sw span.clr{background:conic-gradient(#e4e4ea 25%,#fff 0 50%,#e4e4ea 0 75%,#fff 0);background-size:14px 14px;background:repeating-conic-gradient(#e4e4ea 0 25%,#fff 0 50%) 50%/14px 14px}

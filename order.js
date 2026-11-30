@@ -19,7 +19,7 @@ window.orderSubmit=async function(lang,getState){
  if(!name||!/^[0-9+\s\-]{8,20}$/.test(phone)){msg(t.bad,false);return}
  busy=true;$("osend").disabled=true;$("osend").textContent=t.sending;msg("",true);
  try{
-  const body={name:name,phone:phone,address:$("oa").value.trim(),notes:$("ono").value.trim(),website:$("ohp").value,
+  const body={name:name,phone:phone,address:$("oa").value.trim(),notes:(s.clear?"[Clear silicone case] ":"[Case color "+(s.color||"")+"] ")+$("ono").value.trim(),website:$("ohp").value,
    brand:s.brand,model:s.model,price:String(SHOP.PRICE_EGP),image:s.image};
   const r=await fetch(SHOP.ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
   const j=await r.json();

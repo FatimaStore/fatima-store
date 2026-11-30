@@ -1,10 +1,10 @@
-const T={ar:{brand:"استوديو الجرابات",h:"صمّم جرابك بنفسك",sub:"اختار موديلك وارفع صورتك وشوفها على الجراب فورًا",s1:"اختار الماركة والموديل",q:"ابحث عن موديلك...",s2:"ارفع صورتك",upl:"اضغط لاختيار صورة",s3:"اظبط الصورة",hint:"اسحب الصورة لتحريكها واستخدم السلايدر للتكبير",s4:"لون الحواف",reset:"إعادة ضبط",save:"حمّل المعاينة",price:"180 جنيه + التوصيل",pn:"سعر تجريبي",lang:"English",back:"← كل الخدمات",sbg:"إزالة الخلفية",rm:"إزالة الخلفية",rs:"الصورة الأصلية",tol:"الحساسية",note:"بتشتغل كويس مع الخلفيات الواحدة (أبيض، ستوديو). مش بتفصل الشخص من خلفية مزدحمة.",sbase:"لون الجراب (يظهر مكان الشفاف)",busy:"جاري المعالجة..."},
-en:{brand:"Case Studio",h:"Design your own case",sub:"Pick your phone, upload a photo and see it on the case instantly",s1:"Choose brand and model",q:"Search your model...",s2:"Upload your image",upl:"Tap to choose an image",s3:"Adjust the image",hint:"Drag the image to move it, use the slider to zoom",s4:"Edge color",reset:"Reset",save:"Download preview",price:"180 EGP + delivery",pn:"Demo price",lang:"عربي",back:"← All services",sbg:"Remove background",rm:"Remove background",rs:"Original image",tol:"Strength",note:"Works well on plain backgrounds (white, studio). It cannot cut a person out of a busy background.",sbase:"Case color (shows through transparent areas)",busy:"Working..."}};
+const T={ar:{brand:"استوديو الجرابات",h:"صمّم جرابك بنفسك",sub:"اختار موديلك وارفع صورتك وشوفها على الجراب فورًا",s1:"اختار الماركة والموديل",q:"ابحث عن موديلك...",s2:"ارفع صورتك",upl:"اضغط لاختيار صورة",s3:"اظبط الصورة",hint:"اسحب الصورة لتحريكها واستخدم السلايدر للتكبير",s4:"لون الحواف",reset:"إعادة ضبط",save:"حمّل المعاينة",price:"180 جنيه + التوصيل",pn:"سعر تجريبي",lang:"English",back:"← كل الخدمات",sbg:"إزالة الخلفية",rm:"إزالة الخلفية",rs:"الصورة الأصلية",tol:"الحساسية",note:"بتشتغل كويس مع الخلفيات الواحدة (أبيض، ستوديو). مش بتفصل الشخص من خلفية مزدحمة.",sbase:"نوع الجراب / لونه (الشفاف = سيليكون شفاف)",busy:"جاري المعالجة..."},
+en:{brand:"Case Studio",h:"Design your own case",sub:"Pick your phone, upload a photo and see it on the case instantly",s1:"Choose brand and model",q:"Search your model...",s2:"Upload your image",upl:"Tap to choose an image",s3:"Adjust the image",hint:"Drag the image to move it, use the slider to zoom",s4:"Edge color",reset:"Reset",save:"Download preview",price:"180 EGP + delivery",pn:"Demo price",lang:"عربي",back:"← All services",sbg:"Remove background",rm:"Remove background",rs:"Original image",tol:"Strength",note:"Works well on plain backgrounds (white, studio). It cannot cut a person out of a busy background.",sbase:"Case type / color (first = clear silicone)",busy:"Working..."}};
 // cam types: tri, dual, pill, s3 (3 separate circles), s4 (4 circles), quad, circ, bar, dpill
-let lang=(()=>{try{return localStorage.getItem("fs_lang")||"ar"}catch(e){return"ar"}})(),brand="Apple",cur=B.Apple.find(m=>m[0]=="iPhone 16"),img=null,ox=0,oy=0,sc=1,edge="#ffffff",caseBg="#f0f0f0",orig=null,anim={w:cur[1],h:cur[2],r:cur[3]};
+let lang=(()=>{try{return localStorage.getItem("fs_lang")||"ar"}catch(e){return"ar"}})(),brand="Apple",cur=B.Apple.find(m=>m[0]=="iPhone 16"),img=null,ox=0,oy=0,sc=1,edge="#ffffff",caseBg="clear",orig=null,anim={w:cur[1],h:cur[2],r:cur[3]};
 const $=id=>document.getElementById(id),cv=$("cv"),ctx=cv.getContext("2d");
 ["#ffffff","#ff8fb3","#111111","#d4a017","#7c5cff","#2e86de"].forEach((c,i)=>{const s=document.createElement("span");s.style.background=c;if(!i)s.className="on";s.onclick=()=>{edge=c;[...$("sw").children].forEach(x=>x.className="");s.className="on";draw()};$("sw").appendChild(s)});
-["#f0f0f0","#ffffff","#ffd1e3","#111111","#fff2b3","#cfe8ff"].forEach((c,i)=>{const s=document.createElement("span");s.style.background=c;if(!i)s.className="on";s.onclick=()=>{caseBg=c;[...$("sw2").children].forEach(x=>x.className="");s.className="on";draw()};$("sw2").appendChild(s)});
+["clear","#f0f0f0","#ffffff","#ffd1e3","#111111","#fff2b3","#cfe8ff"].forEach((c,i)=>{const s=document.createElement("span");if(c=="clear")s.className="clr";else s.style.background=c;if(!i)s.className="clr on";s.onclick=()=>{caseBg=c;[...$("sw2").children].forEach(x=>x.className=x.dataset.c=="clear"?"clr":"");s.className=(c=="clear"?"clr ":"")+"on";draw()};s.dataset.c=c;$("sw2").appendChild(s)});
 function brands(){$("brands").innerHTML="";Object.keys(B).forEach(b=>{const e=document.createElement("button");e.className="chip"+(b==brand?" on":"");e.textContent=b;e.onclick=()=>{brand=b;$("q").value="";brands();models();pick(B[b][0])};$("brands").appendChild(e)})}
 Object.keys(B).forEach(b=>B[b].sort((a,c)=>(c[5]||0)-(a[5]||0)));
 let lim=60;
@@ -19,10 +19,11 @@ function pick(m){cur=m;ox=oy=0;models(true);$("mname").textContent=m[0];tween()}
 function tween(){const t=cur;(function s(){anim.w+=(t[1]-anim.w)*.2;anim.h+=(t[2]-anim.h)*.2;anim.r+=(t[3]-anim.r)*.2;draw();if(Math.abs(anim.w-t[1])+Math.abs(anim.h-t[2])>.1)requestAnimationFrame(s);else{anim={w:t[1],h:t[2],r:t[3]};draw()}})()}
 function setLang(){const t=T[lang];try{localStorage.setItem("fs_lang",lang)}catch(e){}$("back").textContent=t.back;document.documentElement.lang=lang;document.documentElement.dir=lang=="ar"?"rtl":"ltr";$("h").style.fontFamily=lang=="ar"?"Cairo":"";
  $("h").textContent=t.h;$("sub").textContent=t.sub;$("s1").textContent=t.s1;$("q").placeholder=t.q;$("s2").textContent=t.s2;$("upl").textContent=t.upl;$("s3").textContent=t.s3;$("hint").textContent=t.hint;$("s4").textContent=t.s4;$("reset").textContent=t.reset;$("save").textContent=t.save;$("langBtn").textContent=t.lang;$("sbg").textContent=t.sbg;$("rmbg").textContent=t.rm;$("rsbg").textContent=t.rs;$("tolL").textContent=t.tol;$("bgnote").textContent=t.note;$("sbase").textContent=t.sbase;$("price").innerHTML=SHOP.PRICE_EGP+(lang=="ar"?" جنيه ":" EGP ")+(lang=="ar"?SHOP.DELIVERY_AR:SHOP.DELIVERY_EN)+(SHOP.PRICE_IS_PLACEHOLDER?"<small>"+t.pn+"</small>":"");if(window.orderLang)orderLang(lang);$("mname").textContent=cur[0]}
+var CLR=false;
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
-function lens(x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle="#0b0b0f";ctx.fill();ctx.lineWidth=r*.28;ctx.strokeStyle="#6a6a74";ctx.stroke();ctx.beginPath();ctx.arc(x,y,r*.42,0,7);ctx.fillStyle="#26304a";ctx.fill();ctx.beginPath();ctx.arc(x-r*.2,y-r*.2,r*.14,0,7);ctx.fillStyle="#fff9";ctx.fill()}
-function flash(x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle="#f6e7b4";ctx.fill()}
-function camera(type,X,Y,k){const mod=(x,y,w,h,r)=>{ctx.fillStyle="#17171c";ctx.globalAlpha=.96;rr(X+x*k,Y+y*k,w*k,h*k,r*k);ctx.fill();ctx.globalAlpha=1;ctx.lineWidth=1.5;ctx.strokeStyle="#ffffff30";ctx.stroke()};
+function lens(x,y,r){if(CLR){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.lineWidth=r*.22;ctx.strokeStyle="#ffffffd0";ctx.stroke();ctx.beginPath();ctx.arc(x,y,r*1.12,0,7);ctx.lineWidth=1;ctx.strokeStyle="#00000030";ctx.stroke();ctx.beginPath();ctx.arc(x-r*.3,y-r*.3,r*.18,0,7);ctx.fillStyle="#fffc";ctx.fill();return}ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle="#0b0b0f";ctx.fill();ctx.lineWidth=r*.28;ctx.strokeStyle="#6a6a74";ctx.stroke();ctx.beginPath();ctx.arc(x,y,r*.42,0,7);ctx.fillStyle="#26304a";ctx.fill();ctx.beginPath();ctx.arc(x-r*.2,y-r*.2,r*.14,0,7);ctx.fillStyle="#fff9";ctx.fill()}
+function flash(x,y,r){if(CLR){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.lineWidth=1.5;ctx.strokeStyle="#ffffffd0";ctx.stroke();return}ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle="#f6e7b4";ctx.fill()}
+function camera(type,X,Y,k){const mod=(x,y,w,h,r)=>{if(CLR){rr(X+x*k,Y+y*k,w*k,h*k,r*k);ctx.lineWidth=5;ctx.strokeStyle="#ffffff90";ctx.stroke();ctx.lineWidth=1.2;ctx.strokeStyle="#00000038";ctx.stroke();return}ctx.fillStyle="#17171c";ctx.globalAlpha=.96;rr(X+x*k,Y+y*k,w*k,h*k,r*k);ctx.fill();ctx.globalAlpha=1;ctx.lineWidth=1.5;ctx.strokeStyle="#ffffff30";ctx.stroke()};
  const L=(x,y,r=5)=>lens(X+x*k,Y+y*k,r*k),F=(x,y,r=1.8)=>flash(X+x*k,Y+y*k,r*k);
  switch(type){
  case"tri":mod(4,4,35,35,8);L(13,13,6);L(13,30,6);L(30,21.5,6);F(31,10);break;
@@ -43,11 +44,19 @@ function draw(){
  const pad=20,k=Math.min((cv.width-2*pad)/anim.w,(cv.height-2*pad)/anim.h);
  const W=anim.w*k,H=anim.h*k,X=(cv.width-W)/2,Y=(cv.height-H)/2,R=anim.r*k;
  ctx.clearRect(0,0,cv.width,cv.height);
- ctx.save();rr(X,Y,W,H,R);ctx.fillStyle=caseBg;ctx.fill();ctx.clip();
+ CLR=caseBg=="clear";
+ ctx.save();rr(X,Y,W,H,R);if(!CLR){ctx.fillStyle=caseBg;ctx.fill()}ctx.clip();
  if(img){const b=Math.max(W/img.width,H/img.height)*sc,iw=img.width*b,ih=img.height*b;ctx.drawImage(img,X+(W-iw)/2+ox,Y+(H-ih)/2+oy,iw,ih)}
- const g=ctx.createLinearGradient(X,Y,X+W,Y+H);g.addColorStop(0,"#fff5");g.addColorStop(.4,"#fff0");g.addColorStop(1,"#0002");ctx.fillStyle=g;ctx.fillRect(X,Y,W,H);
- if(cur[4]=="bar"){} camera(cur[4],X,Y,k);
+ if(CLR){const s2=ctx.createLinearGradient(X,Y,X+W*.9,Y+H*.7);s2.addColorStop(0,"#ffffff55");s2.addColorStop(.12,"#ffffff12");s2.addColorStop(.3,"#ffffff00");s2.addColorStop(.55,"#ffffff1c");s2.addColorStop(.62,"#ffffff00");s2.addColorStop(1,"#ffffff30");ctx.fillStyle=s2;ctx.fillRect(X,Y,W,H);
+  // thick clear bumper: soft inner band + inner lip line
+  ctx.lineWidth=16;ctx.strokeStyle="#ffffff40";rr(X,Y,W,H,R);ctx.stroke();
+  ctx.lineWidth=2;ctx.strokeStyle="#ffffffb0";rr(X+10,Y+10,W-20,H-20,Math.max(2,R-10));ctx.stroke();
+  ctx.lineWidth=1;ctx.strokeStyle="#00000018";rr(X+11.5,Y+11.5,W-23,H-23,Math.max(2,R-11.5));ctx.stroke();
+ }else{const g=ctx.createLinearGradient(X,Y,X+W,Y+H);g.addColorStop(0,"#fff5");g.addColorStop(.4,"#fff0");g.addColorStop(1,"#0002");ctx.fillStyle=g;ctx.fillRect(X,Y,W,H)}
+ camera(cur[4],X,Y,k);
  ctx.restore();
+ if(CLR){ctx.lineWidth=3;ctx.strokeStyle="#ffffffe0";rr(X+1.5,Y+1.5,W-3,H-3,R);ctx.stroke();ctx.lineWidth=1.2;ctx.strokeStyle="#5a6a8040";rr(X-.5,Y-.5,W+1,H+1,R);ctx.stroke();
+  ctx.fillStyle="#ffffffa0";const bx=X+W+1;rr(bx,Y+H*.22,3,H*.1,1.5);ctx.fill();rr(X-4,Y+H*.2,3,H*.07,1.5);ctx.fill();rr(X-4,Y+H*.3,3,H*.07,1.5);ctx.fill();return}
  ctx.lineWidth=8;ctx.strokeStyle=edge;rr(X+1,Y+1,W-2,H-2,R);ctx.stroke();
  ctx.lineWidth=1.5;ctx.strokeStyle="#0003";rr(X-.5,Y-.5,W+1,H+1,R);ctx.stroke();
  // side buttons
@@ -93,6 +102,7 @@ cv.onpointerup=cv.onpointercancel=e=>{ptr.delete(e.pointerId);pd=0;cv.style.curs
 const i=new Image();i.onload=()=>{if(!img){img=i;orig=i;draw()}};i.src=c.toDataURL()})();
 brands();models();setLang();draw();
 
-$("oform").onsubmit=e=>{e.preventDefault();orderSubmit(lang,()=>({hasImage:!!img,brand:Object.keys(B).find(b=>B[b].includes(cur))||brand,model:cur[0],image:img?snap():""}))};
+$("oform").onsubmit=e=>{e.preventDefault();orderSubmit(lang,()=>({hasImage:!!img,brand:Object.keys(B).find(b=>B[b].includes(cur))||brand,model:cur[0],image:img?snap():"",clear:caseBg=="clear",color:caseBg}))};
 
 function snap(){const c=document.createElement("canvas");c.width=cv.width;c.height=cv.height;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,0);return c.toDataURL("image/jpeg",.85)}
+
